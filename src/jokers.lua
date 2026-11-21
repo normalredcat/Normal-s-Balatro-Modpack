@@ -86,26 +86,29 @@ SMODS.Joker({
 		}
 	end,
 	calculate = function(self, card, context)
-		if context.after and context.scoring_hand and not context.blueprint then
-			G.E_MANAGER:add_event(Event({
-				trigger = "before",
-				delay = 1.3,
-				func = function() -- i can't figure out how to split these events without making em look bad so you get this?
-					for j = 1, #context.scoring_hand do
-						if
-							not context.scoring_hand[j].seal
-							and SMODS.pseudorandom_probability(card, "nrc_purple", 1, card.ability.extra.odds)
-						then
-							context.scoring_hand[j]:set_seal("Purple")
-							context.scoring_hand[j]:juice_up()
-						end
-					end
-					play_sound("gold_seal", 1.2, 0.4)
-					card:juice_up()
-					return true
-				end,
-			}))
-			return nil, true
+		if context.before and not context.blueprint then
+			local purple = 0
+			for _, scored_card in ipairs(context.scoring_hand) do
+				if
+					SMODS.pseudorandom_probability(card, "nrc_purple", 1, card.ability.extra.odds)
+					and not scored_card.seal
+				then
+					purple = purple + 1
+					scored_card:set_seal("Purple", nil, true)
+					G.E_MANAGER:add_event(Event({
+						func = function()
+							scored_card:juice_up()
+							return true
+						end,
+					}))
+				end
+			end
+			if purple > 0 then
+				return {
+					message = localize("k_purple"),
+					colour = G.C.MONEY,
+				}
+			end
 		end
 		if context.joker_main then
 			local purple_seal = 1
@@ -299,7 +302,7 @@ SMODS.Joker({
 	rarity = 2,
 	cost = 8,
 	pos = { x = 2, y = 1 },
-	config = { extra = { blind = 2, extra_money = 8 } },
+	config = { extra = { blind = 2.5, extra_money = 10 } },
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.extra.blind, card.ability.extra.extra_money } }
 	end,
@@ -442,24 +445,24 @@ SMODS.Joker({
 				chips = card.ability.extra.chips,
 			}
 		end
-		if
-			context.end_of_round
-			and context.game_over == false
-			and SMODS.pseudorandom_probability(
-				card,
-				"nrc_74",
-				card.ability.extra.numerator,
-				card.ability.extra.denominator
-			)
-		then
-			SMODS.destroy_cards(card, nil, nil, true)
-			return {
-				message = localize("k_extinct_ex"),
-			}
-		else
-			return {
-				message = localize("k_safe_ex"),
-			}
+		if context.end_of_round and context.game_over == false and context.main_eval and not context.blueprint then
+			if
+				SMODS.pseudorandom_probability(
+					card,
+					"nrc_74",
+					card.ability.extra.numerator,
+					card.ability.extra.denominator
+				)
+			then
+				SMODS.destroy_cards(card, nil, nil, true)
+				return {
+					message = localize("k_extinct_ex"),
+				}
+			else
+				return {
+					message = localize("k_safe_ex"),
+				}
+			end
 		end
 	end,
 })
@@ -472,7 +475,7 @@ SMODS.Joker({
 	atlas = "placeholder",
 	pos = { x = 1, y = 2 },
 	config = { extra = { dollars = 7, reducerate = 1 } },
-   loc_vars = function(self, info_queue, card)
+	loc_vars = function(self, info_queue, card)
 		return {
 			vars = {
 				card.ability.extra.dollars,
@@ -489,7 +492,7 @@ SMODS.Joker({
 				end,
 				message = localize({
 					type = "variable",
-					key = "a_mult_minus",
+					key = "a_dollars_minus",
 					vars = { card.ability.extra.reducerate },
 				}),
 			}
@@ -504,7 +507,7 @@ SMODS.Joker({
 	atlas = "placeholder",
 	pos = { x = 2, y = 2 },
 	config = { extra = { emult = 2, scalar = 0.25 } },
-loc_vars = function(self, info_queue, card)
+	loc_vars = function(self, info_queue, card)
 		return {
 			vars = {
 				card.ability.extra.emult,
@@ -533,12 +536,12 @@ SMODS.Joker({
 	atlas = "placeholder",
 	pos = { x = 3, y = 2 },
 	config = { extra = { emult = 1, highscalar = 0.15, lowscalar = 0.1 } },
-loc_vars = function(self, info_queue, card)
+	loc_vars = function(self, info_queue, card)
 		return {
 			vars = {
 				card.ability.extra.emult,
 				card.ability.extra.highscalar,
-     card.ability.extra.lowscalar
+				card.ability.extra.lowscalar,
 			},
 		}
 	end,
@@ -558,27 +561,46 @@ loc_vars = function(self, info_queue, card)
 							then
 								most_played_poker_hand = true
 							end
-                        end
-							if most_played_poker_hand then
-								SMODS.scale_card(card, {
-									ref_table = card.ability.extra,
-									ref_value = "emult",
-									scalar_value = "lowscalar",
-								})
-							else
-								SMODS.scale_card(card, {
-									ref_table = card.ability.extra,
-									ref_value = "emult",
-									scalar_value = "highscalar",
-								})
-							end
 						end
+						if most_played_poker_hand then
+							SMODS.scale_card(card, {
+								ref_table = card.ability.extra,
+								ref_value = "emult",
+								scalar_value = "lowscalar",
+							})
+						else
+							SMODS.scale_card(card, {
+								ref_table = card.ability.extra,
+								ref_value = "emult",
+								scalar_value = "highscalar",
+							})
+						end
+					end,
 				}
 			end
 		end
 
 		if context.joker_main then
 			return { emult = card.ability.extra.emult }
+		end
+	end,
+})
+SMODS.Joker({
+	key = "test",
+	blueprint_compat = true,
+	rarity = 1,
+	atlas = "placeholder",
+	pos = { x = 3, y = 2 },
+	calculate = function(self, card, context)
+		if
+			context.modify_scoring_hand
+			and not context.blueprint
+			and context.in_scoring
+			and SMODS.pseudorandom_probability(card, "nrc_test", 1, 2)
+		then
+			return {
+				remove_from_hand = true,
+			}
 		end
 	end,
 })

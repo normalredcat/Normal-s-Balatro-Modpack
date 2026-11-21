@@ -11,6 +11,7 @@ SMODS.Rarity {
 }
 SMODS.Rarity {
     key = 'nrc_op',
+    default_weight=0,
     badge_colour = HEX("ff56a2"),
     get_weight = function(self, weight, object_type)
         return weight

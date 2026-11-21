@@ -53,18 +53,6 @@ SMODS.Rarity:take_ownership("Legendary",{
     end,
 
 },true)
-SMODS.Sticker:take_ownership("rental", {
-      loc_vars = function(self, info_queue, card)
-        return { vars = { G.GAME.rental_rate or 1 } }
-    end,
-    calculate = function(self, card, context)
-        if context.end_of_round and context.game_over == false and not next(SMODS.find_card("j_nrc_nosteal")) then
-            return {
-                  dollars = -G.GAME.rental_rate,   
-            }
-        end
-    end
-},true)
 SMODS.Blind:take_ownership("ox", {
         loc_vars = function(self)
         return { vars = { localize(G.GAME.current_round.most_played_poker_hand, 'poker_hands') } }
@@ -141,23 +129,4 @@ SMODS.Blind:take_ownership("tooth", {
             delay(0.4)
         end
     end
-},true)
-SMODS.Consumable:take_ownership("wraith" ,{
-
-    use = function(self, card, area, copier)
-        G.E_MANAGER:add_event(Event({
-            trigger = 'after',
-            delay = 0.4,
-            func = function()
-                play_sound('timpani')
-                SMODS.add_card({ set = 'Joker', rarity = 'Rare', key_append = 'wra' })
-                card:juice_up(0.3, 0.5)
-                if G.GAME.dollars ~= 0 and not next(SMODS.find_card("j_nrc_nosteal")) then
-                    ease_dollars(-G.GAME.dollars, true)
-                end
-                return true
-            end
-        }))
-        delay(0.6)
-    end,
 },true)
