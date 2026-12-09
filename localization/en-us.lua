@@ -132,7 +132,7 @@ return {
 			j_nrc_99 = {
 				name = "NINENINE",
 				text = {
-					"{C:attention}Retrigger{} all {C:attention}9s #2# time",
+					"{C:attention}Retrigger{} all {C:attention}9s #2# {}time",
 					"Each scored {C:attention}9s{} give",
 					"{C:chips}+#3#{} Chips and {C:red}+#1#{} Mult",
 				},
@@ -147,8 +147,8 @@ return {
 			j_nrc_pancake = {
 				name = "Exquisite 5 Stars Pancake",
 				text = {
-					"Earns {C:attention}$#1#{} and reduces money",
-					"earned from this {C:attention} Joker by {C:attention}$#2#",
+					"Earns {C:attention}$#1#{}",
+					"Reduces money earned by {C:attention}$#2#",
 				},
 			},
 			j_nrc_star = {

@@ -401,7 +401,7 @@ SMODS.Joker({
 	calculate = function(self, card, context)
 		if
 			context.repetition
-			and ((context.cardarea == G.hand and (next(context.card_effects[1]) or #context.card_effects > 1)) or context.cardarea == G.hand)
+			and ((context.cardarea == G.hand and (next(context.card_effects[1]) or #context.card_effects > 1)) or context.cardarea == G.play)
 			and context.other_card:get_id() == 9
 		then
 			return {

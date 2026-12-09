@@ -1,9 +1,9 @@
 {
-    "id":"normalredcatbalatromod",
-    "name":"Normal's Balatro Mod",
-     "display_name":"Normal's Balatro Mod",
+    "id":"balatrorial",
+    "name":"Balatrorial",
+     "display_name":"Balatrorial",
     "author":["Normal"],
-    "description":"Another Balatro Mod with some new contents",
+    "description":"Balatro mod made for shits and giggles",
     "prefix":"nrc",
     "main_file":"main.lua",
     "version":"0.0.1"
