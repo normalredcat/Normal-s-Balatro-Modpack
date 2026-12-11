@@ -27,19 +27,35 @@ return {
 			},
 		},
 		Voucher = {
-			v_nrc_luckycharm = {
-				name = "Lucky Charm",
+			v_nrc_roaming = {
+				name = "Roaming Clown",
 				text = {
 					"{C:attention}Uncommon and {C:attention}Rare Jokers",
 					"appear more frequently",
 				},
 			},
+			
+			v_nrc_circus = {
+				name = "Circus Show",
+				text = {
+					"{C:attention}Jokers{} appear more frequently",
+					"with higher chance to",
+					"get {C:attention}rarer jokers",
+				},
+			},
+			v_nrc_luckycharm = {
+				name = "Lucky Charm",
+				text = {
+					"{C:green,E:1}+#1#{} to {C:attention}numerator{} and ",
+					"{C:green,E:1}+#2#{} to {C:attention}denominator{}",
+					"of all {C:attention}probabilities",
+				},
+			},
 			v_nrc_jackpot = {
 				name = "Jackpot",
 				text = {
-					"{C:attention}Jokers{} appear more frequently",
-					"with higher chance to get",
-					"rarer jokers",
+					"{C:green,E:1}+#1#{} to numerator",
+					"of all probabilities",
 				},
 			},
 		},
@@ -138,7 +154,7 @@ return {
 				},
 			},
 			j_nrc_74 = {
-				name = "74",
+				name = "Familiar Number",
 				text = {
 					"Each scored {C:attention}7s{} and {C:attention}4s{} gives {C:chips}+#1#{} Chips",
 					"{C:green,E:1}#2# in #3#{} chance to {C:red,E:2}self destructs",

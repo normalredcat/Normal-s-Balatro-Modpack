@@ -487,8 +487,10 @@ SMODS.Joker({
 		if context.end_of_round and context.game_over == false then
 			return {
 				dollars = card.ability.extra.dollars,
-				func = function() -- i can't figure out how to split these events without making em look bad so you get this?
-					card.ability.extra.dollars = card.ability.extra.dollars - 1
+				func = function()
+					if not context.blueprint then
+						card.ability.extra.dollars = card.ability.extra.dollars - card.ability.extra.reducerate
+					end
 				end,
 				message = localize({
 					type = "variable",
