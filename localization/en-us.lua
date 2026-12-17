@@ -3,7 +3,7 @@ return {
 		challenge_names = {},
 		dictionary = {
 			k_nrc_crazy = "Crazy",
-			k_nrc_op = "OP",
+			k_nrc_op = "OP you will shit yourself",
 			k_purple = "Purple",
 		},
 		v_dictionary = {
@@ -11,7 +11,7 @@ return {
 		},
 		labels = {
 			k_nrc_crazy = "Crazy",
-			k_nrc_op = "OP",
+			k_nrc_op = "OP you will shit yourself",
 		},
 	},
 
@@ -25,6 +25,15 @@ return {
 					"{s:0.8}Applies all previous Stakes",
 				},
 			},
+		},
+		 Blind = {
+            bl_nrc_speed = {
+                name = "The Speed",
+                 text = {
+                    "#1# in #2# to forces play a hand",
+                    "when a card is selected",
+                },
+            },
 		},
 		Voucher = {
 			v_nrc_roaming = {
